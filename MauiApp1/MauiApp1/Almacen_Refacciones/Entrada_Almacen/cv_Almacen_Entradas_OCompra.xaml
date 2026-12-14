@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:iAlmacen.ViewModels"
              xmlns:converters="clr-namespace:iAlmacen.Converters"
+             xmlns:controls="clr-namespace:iAlmacen.Controls"
              x:Class="iAlmacen.cv_Almacen_Entradas_OCompra"
              Title="Entradas por Vigilancia"
              SafeAreaEdges="None">
@@ -38,7 +39,7 @@
                 </Grid>
             </Grid>
             <Grid Grid.Row="1">
-                <ScrollView>
+                <!-- Sin ScrollView envolvente: el CollectionView ya hace scroll y es necesario para el pull-to-refresh. -->
                     <RefreshView Command="{Binding LoadItemsCommand_vigilancia}" IsRefreshing="{Binding IsBusy}" RefreshColor="#872200">
                         <CollectionView ItemsSource="{Binding Items}" SelectionMode="Single" SelectionChanged="CollectionView_SelectionChanged">
                             <CollectionView.EmptyView>
@@ -77,7 +78,6 @@
                             </CollectionView.ItemTemplate>
                         </CollectionView>
                     </RefreshView>
-                </ScrollView>
             </Grid>
             <Grid Grid.Row="2" BackgroundColor="#FAA61A">
                 <Grid.ColumnDefinitions>
@@ -93,6 +93,7 @@
                 <!--<Button x:Name="folio_manual" Grid.Column="0" Text="Folio Manual" TextColor="White" FontSize="25" />-->
                 <Button Grid.Row="1" Grid.Column="1" Text="Actualizar" BackgroundColor="#872200" TextColor="White" FontSize="25" Clicked="Actualizar_lista_event" />
             </Grid>
+            <controls:LoadingOverlay Grid.RowSpan="3" IsVisible="{Binding IsLoading}" />
         </Grid>
     </ContentPage.Content>
 </ContentPage>

@@ -61,6 +61,8 @@ public class ItemsViewModel_ArticuloSalida : BaseViewModel_RegArticulo
 
 	private async Task ExecuteLoadItemsCommand_Cargar(Item_ArticuloSalida item)
 	{
+		bool esPull = IsBusy; // el RefreshView ya puso IsBusy=true: pull-to-refresh usa su propio spinner
+		if (!esPull) IsLoading = true;
 		try
 		{
 			if (item.codigo_articulo != null)
@@ -76,12 +78,15 @@ public class ItemsViewModel_ArticuloSalida : BaseViewModel_RegArticulo
 		}
 		finally
 		{
+			IsLoading = false;
 			IsBusy = false;
 		}
 	}
 
 	private async Task ExecuteLoadItemsCommand_Cargar(int folio, string tipo = "")
 	{
+		bool esPull = IsBusy; // el RefreshView ya puso IsBusy=true: pull-to-refresh usa su propio spinner
+		if (!esPull) IsLoading = true;
 		BEncontrado = false;
 		benProceso = false;
 		Items.Clear();
@@ -165,6 +170,7 @@ public class ItemsViewModel_ArticuloSalida : BaseViewModel_RegArticulo
 		}
 		finally
 		{
+			IsLoading = false;
 			IsBusy = false;
 		}
 	}
@@ -262,6 +268,8 @@ public class ItemsViewModel_ArticuloSalida : BaseViewModel_RegArticulo
 
 	private async Task ExecuteLoadItemsCommand_Cargar(int folio, string tipo, bool Historico)
 	{
+		bool esPull = IsBusy; // el RefreshView ya puso IsBusy=true: pull-to-refresh usa su propio spinner
+		if (!esPull) IsLoading = true;
 		BEncontrado = false;
 		benProceso = false;
 		try
@@ -367,6 +375,7 @@ public class ItemsViewModel_ArticuloSalida : BaseViewModel_RegArticulo
 		}
 		finally
 		{
+			IsLoading = false;
 			IsBusy = false;
 		}
 	}

@@ -41,6 +41,8 @@ public class ItemsViewModel_ResgEmpleado : BaseViewModel_Herramienta
 
     private async Task ExecuteLoadItemsCommand()
     {
+        bool esPull = IsBusy; // el RefreshView ya puso IsBusy=true: pull-to-refresh usa su propio spinner
+        if (!esPull) IsLoading = true;
         Items.Clear();
         //HttpResponseMessage response = ConfigAPI.GetAPI("GET", "api/Operacion/GET", Parametros, "wsp_ResguardosEmpleados").Result;
         //using (StreamReader reader = new StreamReader(response.Content.ReadAsStreamAsync().Result))
@@ -96,6 +98,7 @@ public class ItemsViewModel_ResgEmpleado : BaseViewModel_Herramienta
 		}
 		finally
 		{
+			IsLoading = false;
 			IsBusy = false;
 		}
     }

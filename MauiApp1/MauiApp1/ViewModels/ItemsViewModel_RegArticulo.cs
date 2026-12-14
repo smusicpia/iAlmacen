@@ -41,6 +41,8 @@ public class ItemsViewModel_RegArticulo : BaseViewModel_RegArticulo
 
     private async Task ExecuteLoadItemsCommand_Cargar(string Parametros)
     {
+        bool esPull = IsBusy; // el RefreshView ya puso IsBusy=true: pull-to-refresh usa su propio spinner
+        if (!esPull) IsLoading = true;
         BEncontrado = false;
         benProceso = false;
 
@@ -210,6 +212,7 @@ public class ItemsViewModel_RegArticulo : BaseViewModel_RegArticulo
 		}
 		finally
 		{
+			IsLoading = false;
 			IsBusy = false;
 		}
     }

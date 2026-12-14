@@ -43,6 +43,8 @@ public class ItemsViewModel_ArticuloEnResguardo : BaseViewModel_Herramienta
 
     private async Task ExecuteLoadItemsCommand()
     {
+		bool esPull = IsBusy; // el RefreshView ya puso IsBusy=true: pull-to-refresh usa su propio spinner
+		if (!esPull) IsLoading = true;
 		Items.Clear();
         HttpResponseMessage response;
 		try
@@ -121,6 +123,7 @@ public class ItemsViewModel_ArticuloEnResguardo : BaseViewModel_Herramienta
 		}
 		finally
 		{
+			IsLoading = false;
 			IsBusy = false;
 		}
 	}

@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:iAlmacen.Controls"
              xmlns:vm="clr-namespace:iAlmacen.ViewModels"
              xmlns:converters="clr-namespace:iAlmacen.Converters"
              x:Class="iAlmacen.Almacen_Refacciones.Salida_Almacen.frmListaOrdenesRecoleccion"
@@ -39,8 +40,7 @@
                 <Label FontSize="Medium" Margin="0,10,0,0" TextColor="#006b5e" HorizontalTextAlignment="Center" Grid.Column="6" Text="Cotizacion" />
             </Grid>
             <Grid Grid.Row="1" SafeAreaEdges="None">
-                <ScrollView>
-                    <RefreshView Command="{Binding LoadItemsCommand_recoleccion}" IsRefreshing="{Binding IsBusy}" RefreshColor="#872200">
+                        <RefreshView Command="{Binding LoadItemsCommand_recoleccion}" IsRefreshing="{Binding IsBusy}" RefreshColor="#872200">
                         <CollectionView ItemsSource="{Binding Items}" SelectionMode="Single" SelectionChanged="CollectionView_SelectionChanged">
                             <CollectionView.ItemTemplate>
                                 <DataTemplate>
@@ -72,9 +72,9 @@
                                 </DataTemplate>
                             </CollectionView.ItemTemplate>
                         </CollectionView>
-                    </RefreshView>
-                </ScrollView>
+                        </RefreshView>
             </Grid>
+            <controls:LoadingOverlay Grid.RowSpan="2" IsVisible="{Binding IsLoading}" />
         </Grid>
     </ContentPage.Content>
 </ContentPage>

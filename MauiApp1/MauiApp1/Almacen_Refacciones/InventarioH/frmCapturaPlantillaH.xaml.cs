@@ -370,7 +370,7 @@ namespace iAlmacen.Almacen_Refacciones.InventarioH
 			string Parametros = $"2,,{sFamilia[0].ToString().Trim()},{sLinea[0].ToString().Trim()},{sGrupo[0].ToString().Trim()},false,0";
 
 			viewModel_Inventario.Parametros = Parametros;
-			viewModel_Inventario.LoadItemsCommand_inventario.Execute(null);
+			await viewModel_Inventario.CargarAsync();
 
 			if (viewModel_Inventario.MEncontrado)
 			{
@@ -402,7 +402,7 @@ namespace iAlmacen.Almacen_Refacciones.InventarioH
 
 			string Parametros = $"2,{txtClaveArticulo.Text.ToString().Trim()},,,,false,0";
 			viewModel_Inventario.Parametros = Parametros;
-			viewModel_Inventario.LoadItemsCommand_inventario.Execute(null);
+			await viewModel_Inventario.CargarAsync();
 
 			bool agregado = false;
 			foreach (var item in viewModel_Inventario.Items)
@@ -456,7 +456,7 @@ namespace iAlmacen.Almacen_Refacciones.InventarioH
 			viewModel_Inventario.Parametros = Parametros;
 			viewModel_Inventario.Aleatorio = true;
 			viewModel_Inventario.AleatorioCantidad = int.Parse(cbAleatorio.SelectedItem.ToString().Trim());
-			viewModel_Inventario.LoadItemsCommand_inventario.Execute(null);
+			await viewModel_Inventario.CargarAsync();
 
 			if (viewModel_Inventario.MEncontrado)
 			{

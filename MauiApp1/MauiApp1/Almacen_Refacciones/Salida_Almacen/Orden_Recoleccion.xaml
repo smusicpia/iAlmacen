@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:iAlmacen.Controls"
              xmlns:converters="clr-namespace:iAlmacen.Converters"
              x:Class="iAlmacen.Almacen_Refacciones.Salida_Almacen.Orden_Recoleccion"
              xmlns:local="clr-namespace:iAlmacen.ViewModels">
@@ -193,6 +194,7 @@
                     <Button x:Name="btnGenerarListaRecoleccion" Text="GUARDAR LISTA RECOLECCION" Grid.Column="1" FontSize="Large" Clicked="btnGuardarListaRecoleccion_Clicked" />
                 </Grid>
             </StackLayout>
+            <controls:LoadingOverlay Grid.RowSpan="4" IsVisible="{Binding IsLoading}" />
         </Grid>
     </ContentPage.Content>
 </ContentPage>

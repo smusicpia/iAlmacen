@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:iAlmacen.Controls"
              xmlns:vm="clr-namespace:iAlmacen.ViewModels"
              xmlns:converters="clr-namespace:iAlmacen.Converters"
              x:Class="iAlmacen.Almacen_Refacciones.InventarioH.frmArticulosCerradosH"
@@ -74,11 +75,9 @@
                     </StackLayout>
                 </Grid>
             </StackLayout>
-            <StackLayout Grid.Row="1">
+            <Grid Grid.Row="1">
                 <Grid>
-                    <StackLayout>
-                        <ScrollView>
-                            <StackLayout>
+                                <RefreshView Command="{Binding LoadItemsCommand_regArticulo}" IsRefreshing="{Binding IsBusy}" RefreshColor="#872200">
                                 <CollectionView ItemsSource="{Binding Items}">
                                     <CollectionView.EmptyView>
                                         <ContentView>
@@ -151,14 +150,13 @@
                                         </DataTemplate>
                                     </CollectionView.ItemTemplate>
                                 </CollectionView>
-                            </StackLayout>
-                        </ScrollView>
-                    </StackLayout>
+                                </RefreshView>
                 </Grid>
-            </StackLayout>
+            </Grid>
             <StackLayout Grid.Row="2" BackgroundColor="#FAA61A" HeightRequest="100" Padding="0,25">
                 <Button x:Name="btnGuardar" VerticalOptions="Fill"  BackgroundColor="#872200" Clicked="btnGuardar_Clicked" Text="Aplicar Inventario" TextColor="White" FontSize="Large" HeightRequest="40" />
             </StackLayout>
+            <controls:LoadingOverlay Grid.RowSpan="3" IsVisible="{Binding IsLoading}" />
         </Grid>
     </ContentPage.Content>
 </ContentPage>

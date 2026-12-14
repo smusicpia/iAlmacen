@@ -19,6 +19,19 @@ namespace iAlmacen
             }
         }
 
+        private bool _isLoading = false;
+
+        // Carga inicial / bloqueante: muestra el LoadingOverlay (el pull-to-refresh usa IsBusy).
+        public bool IsLoading
+        {
+        	get { return _isLoading; }
+        	set
+        	{
+        		_isLoading = value;
+        		OnPropertyChanged(nameof(IsLoading));
+        	}
+        }
+
         private string _title = string.Empty;
 
         public string Title

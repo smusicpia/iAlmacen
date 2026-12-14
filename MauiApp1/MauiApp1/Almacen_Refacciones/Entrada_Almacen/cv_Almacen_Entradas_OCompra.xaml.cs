@@ -49,7 +49,9 @@ namespace iAlmacen
 			HttpResponseMessage response;
             try
             {
-				response = await SesionApi.GetAsync($"api/Operacion/ordenCompra?tProyecto={ConfigAPI.TipoProyecto}&folio={folio_orden}&tipo=V");
+				viewModel_Vigilancia.IsLoading = true;
+				try { response = await SesionApi.GetAsync($"api/Operacion/ordenCompra?tProyecto={ConfigAPI.TipoProyecto}&folio={folio_orden}&tipo=V"); }
+				finally { viewModel_Vigilancia.IsLoading = false; }
 				if (response.IsSuccessStatusCode)
 					if (response.IsSuccessStatusCode)
 					{
@@ -201,7 +203,9 @@ namespace iAlmacen
 						concepto = concepto_
 					};
 
-					response = await SesionApi.PutAsync($"api/operacion/CancelarVigilancia?tProyecto={ConfigAPI.TipoProyecto}&usuario{Global.clave_usuario}", Funciones.jsonContent(Item));
+					viewModel_Vigilancia.IsLoading = true;
+					try { response = await SesionApi.PutAsync($"api/operacion/CancelarVigilancia?tProyecto={ConfigAPI.TipoProyecto}&usuario{Global.clave_usuario}", Funciones.jsonContent(Item)); }
+					finally { viewModel_Vigilancia.IsLoading = false; }
 					if (!response.IsSuccessStatusCode)
 					{
 						await DisplayAlertAsync("Advertencia", "Error al cancelar la recepción", "OK");

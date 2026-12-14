@@ -42,8 +42,13 @@ public class ItemsViewModel_Inventario : BaseViewModel_Inventario
 		LoadItemsCommand_inventario = new Command(async () => await ExecuteLoadItemsCommand_Cargar(parametros));
 	}
 
+	// Permite esperar la carga desde la pagina (el comando no es awaitable).
+	public Task CargarAsync() => ExecuteLoadItemsCommand_Orden();
+
 	private async Task ExecuteLoadItemsCommand_Orden()
 	{
+		bool esPull = IsBusy; // el RefreshView ya puso IsBusy=true: pull-to-refresh usa su propio spinner
+		if (!esPull) IsLoading = true;
 		BEncontrado = false;
 		benProceso = false;
 		MEncontrado = false;
@@ -141,12 +146,15 @@ public class ItemsViewModel_Inventario : BaseViewModel_Inventario
 		}
 		finally
 		{
+			IsLoading = false;
 			IsBusy = false;
 		}
 	}
 
 	private async Task ExecuteLoadItemsCommand_Cargar(string parametros)
 	{
+		bool esPull = IsBusy; // el RefreshView ya puso IsBusy=true: pull-to-refresh usa su propio spinner
+		if (!esPull) IsLoading = true;
 		string[] param = [];
 		HttpResponseMessage response;
 		
@@ -191,6 +199,7 @@ public class ItemsViewModel_Inventario : BaseViewModel_Inventario
 		}
 		finally
 		{
+			IsLoading = false;
 			IsBusy = false;
 		}
 	}

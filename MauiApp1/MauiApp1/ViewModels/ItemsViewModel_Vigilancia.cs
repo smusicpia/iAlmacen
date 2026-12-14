@@ -26,6 +26,8 @@ public class ItemsViewModel_Vigilancia : BaseViewModel_Vigilancia
 
 	private async Task ExecuteLoadItemsCommand_Vigilancia()
 	{
+		bool esPull = IsBusy; // el RefreshView ya puso IsBusy=true: pull-to-refresh usa su propio spinner
+		if (!esPull) IsLoading = true;
 		HttpResponseMessage response;
 		Items.Clear();
 		try
@@ -68,6 +70,7 @@ public class ItemsViewModel_Vigilancia : BaseViewModel_Vigilancia
 		}
 		finally
 		{
+			IsLoading = false;
 			IsBusy = false;
 		}
 	}

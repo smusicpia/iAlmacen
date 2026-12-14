@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:iAlmacen.Controls"
     xmlns:vm="clr-namespace:iAlmacen.ViewModels"
     xmlns:converters="clr-namespace:iAlmacen.Converters"
     x:Class="iAlmacen.Almacen_Refacciones.Herramientas_v2.frmResguardosEmpleadosCerrados"
@@ -41,9 +42,8 @@
                             </Grid>
                         </StackLayout>
                     </Border>
-                    <StackLayout Grid.Row="1" Margin="0,0,0,0" Padding="0">
-                        <ScrollView>
-                            <StackLayout>
+                    <Grid Grid.Row="1" Margin="0,0,0,0" Padding="0">
+                                <RefreshView Command="{Binding LoadItemsCommand_resgempleado}" IsRefreshing="{Binding IsBusy}" RefreshColor="#872200">
                                 <CollectionView ItemsSource="{Binding Items}" SelectionMode="Single">
                                     <CollectionView.EmptyView>
                                         <ContentView>
@@ -79,11 +79,11 @@
                                         </DataTemplate>
                                     </CollectionView.ItemTemplate>
                                 </CollectionView>
-                            </StackLayout>
-                        </ScrollView>
-                    </StackLayout>
+                                </RefreshView>
+                    </Grid>
                 </Grid>
             </StackLayout>
+            <controls:LoadingOverlay Grid.RowSpan="2" IsVisible="{Binding IsLoading}" />
         </Grid>
     </ContentPage.Content>
 </ContentPage>

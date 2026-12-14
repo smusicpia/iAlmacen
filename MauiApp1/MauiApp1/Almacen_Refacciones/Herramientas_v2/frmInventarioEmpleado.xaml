@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:iAlmacen.Controls"
              xmlns:vm="clr-namespace:iAlmacen.ViewModels"
              xmlns:converters="clr-namespace:iAlmacen.Converters"
              x:Class="iAlmacen.Almacen_Refacciones.Herramientas_v2.frmInventarioEmpleado"
@@ -70,8 +71,8 @@
                     </Grid>
                 </Border>
             </StackLayout>
-            <StackLayout Grid.Row="1">
-                <ScrollView>
+            <Grid Grid.Row="1">
+                    <RefreshView Command="{Binding LoadItemsCommand_articuloenresguardo}" IsRefreshing="{Binding IsBusy}" RefreshColor="#872200">
                     <CollectionView ItemsSource="{Binding Items}" SelectionMode="Single">
                         <CollectionView.EmptyView>
                             <ContentView>
@@ -142,8 +143,9 @@
                             </DataTemplate>
                         </CollectionView.ItemTemplate>
                     </CollectionView>
-                </ScrollView>
-            </StackLayout>
+                    </RefreshView>
+            </Grid>
+            <controls:LoadingOverlay Grid.RowSpan="2" IsVisible="{Binding IsLoading}" />
         </Grid>
     </ContentPage.Content>
 </ContentPage>

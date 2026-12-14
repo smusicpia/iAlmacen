@@ -36,6 +36,8 @@ public class ItemsViewModel_Recoleccion : BaseViewModel_Recoleccion
 
     private async Task ExecuteLoadItemsCommand_recoleccion()
     {
+		bool esPull = IsBusy; // el RefreshView ya puso IsBusy=true: pull-to-refresh usa su propio spinner
+		if (!esPull) IsLoading = true;
 		//if (IsBusy)
 		//    return;
 
@@ -103,12 +105,15 @@ public class ItemsViewModel_Recoleccion : BaseViewModel_Recoleccion
 		}
 		finally
 		{
+			IsLoading = false;
 			IsBusy = false;
 		}
 	}
 
     private async Task ExecuteLoadItemsCommand_recoleccionH()
     {
+        bool esPull = IsBusy; // el RefreshView ya puso IsBusy=true: pull-to-refresh usa su propio spinner
+        if (!esPull) IsLoading = true;
         //if (IsBusy)
         //    return;
         //IsBusy = true;
@@ -176,6 +181,7 @@ public class ItemsViewModel_Recoleccion : BaseViewModel_Recoleccion
 		}
 		finally
 		{
+			IsLoading = false;
 			IsBusy = false;
 		}
     }
