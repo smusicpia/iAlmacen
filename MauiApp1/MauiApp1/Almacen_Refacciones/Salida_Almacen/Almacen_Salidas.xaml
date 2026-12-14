@@ -250,11 +250,11 @@
                     </StackLayout>
                     <StackLayout Grid.Column="1" x:Name="imgFirma" IsVisible="False" HeightRequest="350" WidthRequest="390" BindingContext="{Binding Orden}" Padding="0">
                         <Border Margin="0" Padding="0">
-                            <Grid VerticalOptions="Center" Padding="0" Margin="0">
+                            <Grid VerticalOptions="Center" Padding="15" Margin="15">
                                 <Grid.RowDefinitions>
-                                    <RowDefinition Height="138" />
+                                    <RowDefinition Height="78" />
                                 </Grid.RowDefinitions>
-                                <Image x:Name="srcFirma" HeightRequest="135" VerticalOptions="Fill" BackgroundColor="Transparent" />
+                                <Image x:Name="srcFirma" HeightRequest="135" BackgroundColor="Transparent" />
                             </Grid>
                         </Border>
                     </StackLayout>
