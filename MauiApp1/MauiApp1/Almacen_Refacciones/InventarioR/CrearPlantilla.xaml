@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:iAlmacen.ViewModels"
              xmlns:converters="clr-namespace:iAlmacen.Converters"
+             xmlns:controls="clr-namespace:iAlmacen.Controls"
              x:Class="iAlmacen.Almacen_Refacciones.InventarioR.CrearPlantilla"
              Title="Plantilla Inventario Refacciones"
              SafeAreaEdges="None">
@@ -270,6 +271,7 @@
                     <Button x:Name="btnGrabar" BackgroundColor="#872200" Grid.Row="1" Grid.Column="1" FontSize="25" Text="Grabar" Clicked="btnGrabar_Clicked" />
                 </Grid>
             </Grid>
+            <controls:LoadingOverlay Grid.RowSpan="4" IsVisible="{Binding IsLoading}" />
         </Grid>
     </ContentPage.Content>
 </ContentPage>
