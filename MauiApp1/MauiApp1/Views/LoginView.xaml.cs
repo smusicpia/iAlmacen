@@ -128,6 +128,31 @@ public partial class LoginView : ContentPage
         }
     }
 
+	private async void btnProbarLector_Clicked(object sender, EventArgs e)
+	{
+		var status = await Permissions.CheckStatusAsync<Permissions.Camera>();
+		if (status != PermissionStatus.Granted)
+			status = await Permissions.RequestAsync<Permissions.Camera>();
+
+		if (status != PermissionStatus.Granted)
+		{
+			await DisplayAlertAsync("Permiso Denegado", "No se puede acceder a la cámara. Por favor, otorgue el permiso para usar esta función.", "OK");
+			return;
+		}
+
+		if (!ZXing.Net.Maui.BarcodeScanning.IsSupported)
+		{
+			await DisplayAlertAsync("Opcion no Soportada", "Este dispositivo no soporta el lector de código de barras.", "OK");
+			return;
+		}
+
+		var barcodePage = new BarcodePage { ParentPageName = "Lectura_Codigo" };
+		barcodePage.TextResultGenerated += async texto =>
+			await DisplayAlertAsync("Lector de código de barras", $"Lectura correcta:\n{texto}", "OK");
+		// Modal: funciona aunque el login no este dentro de un NavigationPage.
+		await Navigation.PushModalAsync(barcodePage);
+	}
+
 	private void chkAutoRefreshToken_CheckedChanged(object sender, CheckedChangedEventArgs e)
 	{
 		Global.isAutoRefreshToken = chkAutoRefreshToken.IsChecked;

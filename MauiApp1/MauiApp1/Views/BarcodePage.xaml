@@ -32,7 +32,7 @@
 				HeightRequest="100"
 				WidthRequest="100"
 				ForegroundColor="DarkBlue"
-				Format="QrCode"
+				Format="Code39"
 				Value="Bla"
 				BarcodeMargin="1" />
 

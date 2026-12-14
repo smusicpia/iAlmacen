@@ -83,6 +83,16 @@
                             BackgroundColor="#FAA61A"
                             TextColor="White"
                             Clicked="btnIniciarSesion_Clicked" FontSize="35" />
+                    <Button x:Name="btnProbarLector"
+                            Margin="0,5,0,0"
+                            HeightRequest="45"
+                            Text="Probar lector de código de barras"
+                            BackgroundColor="Transparent"
+                            BorderColor="#FAA61A"
+                            BorderWidth="1"
+                            TextColor="#2D2D2D"
+                            FontSize="14"
+                            Clicked="btnProbarLector_Clicked" />
                 </VerticalStackLayout>
             </Grid>
         </Grid>

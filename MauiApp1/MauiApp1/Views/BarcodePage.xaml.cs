@@ -19,11 +19,20 @@ public partial class BarcodePage : ContentPage
 
         barcodeReaderView.Options = new BarcodeReaderOptions
         {
-            Formats = BarcodeFormats.All,
-            AutoRotate = true,
-            Multiple = true
-        };
-    }
+            Formats = BarcodeFormats.OneDimensional,
+			TryInverted = false,
+			AutoRotate = true,
+            Multiple = true,
+			DelayBetweenAnalyzingFrames = 150,
+			InitialDelayBeforeAnalyzingFrames = 300,
+			DelayBetweenContinuousScans = 1500,
+			CameraResolutionSelector = availableResolutions =>
+			  availableResolutions
+				.OrderBy(resolution => Math.Abs((resolution.Width * resolution.Height) - (1280 * 720)))
+				.ThenBy(resolution => Math.Abs(resolution.Width - 1280) + Math.Abs(resolution.Height - 720))
+				.First()
+		};
+	}
 
     protected void barcodeReaderView_BarcodesDetected(object sender, BarcodeDetectionEventArgs e)
     {
@@ -76,9 +85,13 @@ public partial class BarcodePage : ContentPage
         //// Invocar el evento con el stream de la imagen generada
         //ImageStreamGenerated?.Invoke(imageBytes);
         TextResultGenerated?.Invoke(textConverterBarcode);
-        
-        await Navigation.PopAsync();
+
+        await CerrarAsync();
     }
+
+    // Se puede abrir con PushAsync (navegacion) o PushModalAsync (p. ej. desde el login).
+    private Task CerrarAsync() =>
+        Navigation.ModalStack.Contains(this) ? Navigation.PopModalAsync() : Navigation.PopAsync();
 
     public async Task GenerateAndSaveBarcodeImageAsync(BarcodeGeneratorView barcodeGeneratorView, string fileName)
     {
@@ -94,7 +107,7 @@ public partial class BarcodePage : ContentPage
         //// Invocar el evento con el stream de la imagen generada
         ImageStreamGenerated?.Invoke(imageBytes);
 
-        await Navigation.PopAsync();
+        await CerrarAsync();
     }
 
     public async Task<byte[]> RenderBarcodeToImageAsync(BarcodeGeneratorView barcodeGeneratorView)

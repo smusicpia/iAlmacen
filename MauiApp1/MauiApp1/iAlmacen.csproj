@@ -56,8 +56,8 @@
 		<PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
 		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.12" />
 		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3.android" Version="2.1.12" />
-		<PackageReference Include="ZXing.Net.Maui" Version="0.7.4" />
-		<PackageReference Include="ZXing.Net.Maui.Controls" Version="0.7.4" />
+		<PackageReference Include="ZXing.Net.Maui" Version="0.8.0" />
+		<PackageReference Include="ZXing.Net.Maui.Controls" Version="0.8.0" />
 	</ItemGroup>
 
 	<ItemGroup>
